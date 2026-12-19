@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suas artes de dezembro · Dra. Mayara Mello</title>
+<meta name="description" content="Aprovação das artes de dezembro da Dra. Mayara Mello.">
+<meta name="theme-color" content="#F8DADA">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Seasons;src:url(fonts/Cormorant.ttf);font-weight:300 700;font-display:swap}
+@font-face{font-family:Seasons;src:url(fonts/Cormorant-Italic.ttf);font-style:italic;font-weight:300 700;font-display:swap}
+@font-face{font-family:Vibes;src:url(fonts/GreatVibes-Regular.ttf);font-display:swap}
+@font-face{font-family:Glacial;src:url(fonts/GlacialIndifference-Regular.otf);font-display:swap}
+@font-face{font-family:Glacial;src:url(fonts/GlacialIndifference-Bold.otf);font-weight:700;font-display:swap}
+:root{--cl:#F8DADA;--rs:#EC8097;--mg:#860F37;--mg2:#a3264f;--ok:#2E9E5B;--ok2:#25874d;--bg:#FFF5F6;--line:#f1c4cd;
+  --serif:Seasons,Georgia,serif;--sans:Glacial,system-ui,sans-serif;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--mg);font:400 17px/1.45 var(--sans);overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+img{display:block;max-width:100%}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .35s}
+.screen.on{opacity:1;pointer-events:auto}
+:focus-visible{outline:3px solid var(--rs);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- BOAS-VINDAS ---------- */
+#welcome{background:linear-gradient(180deg,#F8DADA 0%,#FFF5F6 75%);overflow:auto;align-items:center;padding:max(34px,env(safe-area-inset-top)) 22px 40px;text-align:center}
+.hello{font:400 clamp(58px,15vw,96px)/1 Vibes;color:var(--rs);margin-top:4px}
+.name{font:500 clamp(22px,5.4vw,30px)/1.2 var(--serif);letter-spacing:.16em;margin-top:6px}
+.lead{font-size:19px;margin:18px auto 26px;max-width:22em}
+.steps{display:grid;gap:12px;width:min(440px,100%);margin:0 auto}
+.step{display:flex;align-items:center;gap:16px;background:#fff;border-radius:22px;padding:16px 18px;text-align:left;box-shadow:0 10px 30px -18px rgba(134,15,55,.45);opacity:0;transform:translateY(16px);animation:rise .6s var(--ease) forwards}
+.step:nth-child(2){animation-delay:.15s}.step:nth-child(3){animation-delay:.3s}
+.step .e{font-size:40px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--cl)}
+.step.g .e{background:#dff3e6}
+.step b{display:block;font-size:19px}
+.step span{font-size:15.5px;opacity:.85}
+@keyframes rise{to{opacity:1;transform:none}}
+.big{display:flex;align-items:center;justify-content:center;gap:12px;width:min(440px,100%);margin:26px auto 0;min-height:66px;border-radius:999px;font-weight:700;font-size:21px;letter-spacing:.04em;color:#fff;background:var(--rs);box-shadow:0 14px 30px -12px rgba(236,128,151,.9);transition:transform .15s}
+.big:active{transform:scale(.97)}
+.pulse{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 14px 30px -12px rgba(236,128,151,.9),0 0 0 12px rgba(236,128,151,.18)}}
+.small{font-size:14px;opacity:.75;margin-top:14px}
+
+/* ---------- REVISÃO ---------- */
+#review{background:var(--bg)}
+.top{flex:none;padding:max(10px,env(safe-area-inset-top)) 14px 8px;display:flex;align-items:center;gap:10px}
+.top .ttl{flex:1;font-weight:700;font-size:17px}
+.top .ttl small{display:block;font-weight:400;font-size:13.5px;opacity:.8}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 13px;font-size:14px;font-weight:700;white-space:nowrap}
+.bar{flex:none;height:8px;margin:0 14px;border-radius:9px;background:#f6d3da;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--rs);border-radius:9px;transition:width .5s var(--ease)}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 12px 0}
+.artbox{position:relative;width:var(--w);aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#f6d3da;box-shadow:0 22px 50px -26px rgba(134,15,55,.55)}
+.track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center;user-select:none;-webkit-user-drag:none}
+.badge{position:absolute;left:10px;top:10px;padding:8px 14px;border-radius:999px;font-weight:700;font-size:15px;color:#fff;transform:scale(0);transform-origin:left top;transition:transform .45s cubic-bezier(.2,1.6,.4,1)}
+.badge.on{transform:scale(1)}
+.badge.ok{background:var(--ok)}.badge.fix{background:var(--rs)}
+.arrow{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;background:rgba(255,255,255,.95);color:var(--mg);font-size:26px;font-weight:700;display:grid;place-items:center;box-shadow:0 6px 18px rgba(134,15,55,.3);transition:opacity .25s}
+.arrow.l{left:8px}.arrow.r{right:8px}
+.arrow[hidden]{display:none}
+.arrow.r.hop{animation:hop 1.2s ease-in-out infinite}
+@keyframes hop{50%{transform:translateX(5px)}}
+.multi{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:9px;font-size:15px;font-weight:700;min-height:24px}
+.dots{display:flex;gap:6px}
+.dots i{width:10px;height:10px;border-radius:50%;background:#f0c0ca;transition:background .25s,transform .25s}
+.dots i.on{background:var(--mg);transform:scale(1.15)}
+.actions{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 12px max(12px,env(safe-area-inset-bottom));width:min(560px,100%);margin:0 auto}
+.act{min-height:76px;border-radius:20px;font-weight:700;font-size:18px;line-height:1.15;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:transform .15s,box-shadow .2s}
+.act .em{font-size:28px;line-height:1}
+.act:active{transform:scale(.96)}
+.act.ok{background:var(--ok);box-shadow:0 12px 24px -12px rgba(46,158,91,.9)}
+.act.fix{background:var(--rs);box-shadow:0 12px 24px -12px rgba(236,128,151,.95)}
+.act.sel{box-shadow:0 0 0 4px #fff,0 0 0 7px currentColor}
+.act.ok.sel{color:#fff;box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--ok)}
+.act.fix.sel{box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--rs)}
+.nav{flex:none;display:flex;justify-content:space-between;padding:0 16px 10px;width:min(560px,100%);margin:0 auto}
+.nav button{font-size:15px;font-weight:700;padding:8px 6px;opacity:.85}
+.nav button:disabled{opacity:.25}
+.note{font-size:14.5px;text-align:center;margin-top:8px;padding:0 16px;max-width:520px;min-height:20px}
+
+/* ---------- POP-UP RÁPIDO ---------- */
+.flash{position:fixed;left:50%;top:42%;z-index:80;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;background:#fff;border-radius:28px;padding:26px 34px;text-align:center;box-shadow:0 30px 70px -20px rgba(134,15,55,.5);transition:transform .35s cubic-bezier(.2,1.5,.4,1),opacity .25s}
+.flash.on{transform:translate(-50%,-50%) scale(1);opacity:1}
+.flash .em{font-size:64px;line-height:1}
+.flash b{display:block;font-size:24px;margin-top:8px}
+.flash span{font-size:15px;opacity:.8}
+
+/* ---------- DICAS (balões) ---------- */
+.coach{position:absolute;inset:0;z-index:70;background:rgba(134,15,55,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+.coach.on{opacity:1;pointer-events:auto}
+.spot{position:relative;z-index:71!important}
+.tip{position:fixed;z-index:72;left:50%;width:min(330px,calc(100vw - 30px));transform:translateX(-50%);background:#fff;border-radius:22px;padding:18px 20px 16px;text-align:center;box-shadow:0 20px 50px -10px rgba(134,15,55,.6);opacity:0;pointer-events:none;transition:opacity .3s,top .35s var(--ease)}
+.tip.on{opacity:1;pointer-events:auto}
+.tip .em{font-size:40px;line-height:1}
+.tip b{display:block;font-size:20px;margin:6px 0 4px}
+.tip p{font-size:16px}
+.tip button{margin-top:12px;background:var(--rs);color:#fff;font-weight:700;border-radius:999px;padding:12px 30px;font-size:17px}
+.tip .n{display:block;font-size:13px;opacity:.65;margin-top:8px}
+.tip::after{content:"";position:absolute;left:calc(var(--ax,50%) - 12px);width:24px;height:24px;background:#fff;transform:rotate(45deg);border-radius:4px}
+.tip.down::after{bottom:-10px}.tip.up::after{top:-10px}
+.tip:not(.up):not(.down)::after{display:none}
+.spot{background-color:var(--bg);border-radius:20px}
+#actions.spot,#multi.spot{padding-top:8px;padding-bottom:8px}
+.artbox.spot{background:#f6d3da}
+
+/* ---------- FOLHA "QUERO MUDAR" ---------- */
+.sheetbg{position:fixed;inset:0;z-index:50;background:rgba(134,15,55,.45);opacity:0;pointer-events:none;transition:opacity .3s}
+.sheetbg.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;z-index:51;width:min(560px,100vw);max-height:92dvh;overflow:auto;background:#fff;border-radius:26px 26px 0 0;padding:12px 20px max(20px,env(safe-area-inset-bottom));transform:translate(-50%,105%);transition:transform .4s var(--ease)}
+.sheet.on{transform:translate(-50%,0)}
+.grab{width:46px;height:5px;border-radius:5px;background:#f0c0ca;margin:0 auto 12px}
+.sheet h2{font:600 30px/1.1 var(--serif);text-align:center}
+.sheet .sub{text-align:center;font-size:15px;opacity:.8;margin:4px 0 16px}
+.sheet .q{font-weight:700;font-size:17px;margin:0 0 9px}
+.fotos{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:4px}
+.fotos button{flex:none;width:66px;border-radius:12px;overflow:hidden;border:3px solid transparent;position:relative;background:var(--cl)}
+.fotos button img{width:100%;aspect-ratio:4/5;object-fit:cover;opacity:.55}
+.fotos button span{position:absolute;left:0;right:0;bottom:4px;font-size:12px;font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(134,15,55,.9)}
+.fotos button[aria-pressed=true]{border-color:var(--rs)}
+.fotos button[aria-pressed=true] img{opacity:1}
+.fotos .all{width:auto;padding:0 16px;font-weight:700;font-size:15px;border:3px solid var(--line);color:var(--mg)}
+.fotos .all[aria-pressed=true]{border-color:var(--rs);background:var(--rs);color:#fff}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.quick button{border:2px solid var(--line);border-radius:999px;padding:9px 14px;font-size:15.5px;font-weight:700;background:var(--bg)}
+.quick button[aria-pressed=true]{background:var(--rs);border-color:var(--rs);color:#fff}
+textarea{width:100%;min-height:110px;border:2px solid var(--line);border-radius:16px;padding:14px;font:inherit;font-size:17px;color:var(--mg);resize:vertical}
+textarea::placeholder{color:#d48a9c}
+textarea:focus{outline:none;border-color:var(--rs)}
+.err{color:var(--mg2);font-weight:700;font-size:15px;min-height:22px;margin:6px 0 0;text-align:center}
+.sheet .big{margin-top:8px;width:100%}
+.cancel{display:block;margin:12px auto 0;font-weight:700;font-size:16px;padding:8px 14px;opacity:.8}
+
+/* ---------- LISTA / FINAL ---------- */
+#list{background:linear-gradient(180deg,#F8DADA 0%,#FFF5F6 45%);overflow:auto;padding:max(22px,env(safe-area-inset-top)) 16px 40px;align-items:center}
+#list .in{width:min(720px,100%);text-align:center}
+.party{font-size:60px;line-height:1}
+#list h1{font:600 clamp(32px,8vw,46px)/1.05 var(--serif);margin:8px 0 8px}
+.counts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0 6px}
+.counts span{background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:15.5px;box-shadow:0 6px 16px -10px rgba(134,15,55,.5)}
+.warn{background:#fff;border:2px dashed var(--rs);border-radius:18px;padding:12px 14px;margin:14px auto 0;max-width:440px;font-size:16px}
+.warn button{display:block;margin:8px auto 0;font-weight:700;color:#fff;background:var(--rs);border-radius:999px;padding:10px 20px}
+.send{background:var(--ok)!important;box-shadow:0 14px 30px -12px rgba(46,158,91,.9)!important}
+.copy{display:inline-block;margin-top:12px;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px;opacity:.85}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:26px 0 12px}
+@media (min-width:640px){.thumbs{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+.th{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/5;background:var(--cl);box-shadow:0 8px 18px -12px rgba(134,15,55,.6)}
+.th img{width:100%;height:100%;object-fit:cover}
+.th .tag{position:absolute;left:6px;right:6px;bottom:6px;border-radius:999px;font-size:12.5px;font-weight:700;padding:5px 4px;color:#fff;background:rgba(134,15,55,.72)}
+.th.ok .tag{background:var(--ok)}.th.fix .tag{background:var(--rs)}
+.th .nn{position:absolute;left:6px;top:6px;background:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:2px 8px}
+.th .st{position:absolute;right:6px;top:6px;font-size:18px;filter:drop-shadow(0 1px 3px rgba(134,15,55,.6))}
+.back{margin-top:14px;font-weight:700;font-size:16px;padding:10px 18px;border:2px solid var(--line);border-radius:999px;background:#fff}
+.hearts{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
+.hearts span{position:absolute;bottom:-40px;font-size:26px;animation:up 2.2s ease-out forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<!-- ============ 1. BOAS-VINDAS ============ -->
+<section class="screen on" id="welcome" aria-label="Boas-vindas">
+  <div class="hello">Olá, Mayara!</div>
+  <div class="name">SUAS ARTES DE DEZEMBRO</div>
+  <p class="lead">Estão todas aqui. É bem fácil, são <b>só 3 passos</b>:</p>
+  <div class="steps">
+    <div class="step"><div class="e">👀</div><div><b>1. Olhe a arte</b><span>Uma de cada vez, com calma.</span></div></div>
+    <div class="step g"><div class="e">👍</div><div><b>2. Gostou?</b><span>Toque no botão <b style="display:inline;color:#2E9E5B">verde</b>.</span></div></div>
+    <div class="step"><div class="e">✏️</div><div><b>3. Quer mudar algo?</b><span>Toque no botão <b style="display:inline;color:#EC8097">rosa</b> e escreva.</span></div></div>
+  </div>
+  <button class="big pulse" id="start" type="button">COMEÇAR &nbsp;➜</button>
+  <p class="small" id="resume" hidden></p>
+</section>
+
+<!-- ============ 2. REVISÃO ============ -->
+<section class="screen" id="review" aria-label="Revisão das artes">
+  <div class="top">
+    <div class="ttl"><span id="pos">Arte 1 de 18</span><small id="tname"></small></div>
+    <button class="chip" id="help" type="button" aria-label="Como funciona">❓ Ajuda</button>
+    <button class="chip" id="all" type="button">▦ Todas</button>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
+  <div class="stage" id="stage">
+    <div class="artbox" id="artbox">
+      <div class="track" id="track"></div>
+      <div class="badge" id="badge"></div>
+      <button class="arrow l" id="pl" type="button" aria-label="Foto anterior" hidden>‹</button>
+      <button class="arrow r" id="pr" type="button" aria-label="Próxima foto" hidden>›</button>
+    </div>
+    <div class="multi" id="multi"></div>
+    <div class="note" id="note"></div>
+  </div>
+  <div class="actions" id="actions">
+    <button class="act ok" id="bok" type="button"><span class="em">👍</span><span>GOSTEI,<br>PODE POSTAR</span></button>
+    <button class="act fix" id="bfix" type="button"><span class="em">✏️</span><span>QUERO<br>MUDAR</span></button>
+  </div>
+  <div class="nav">
+    <button id="prev" type="button">‹ Voltar</button>
+    <button id="next" type="button">Pular ›</button>
+  </div>
+  <div class="coach" id="coach"></div>
+</section>
+
+<!-- ============ 3. LISTA / FINAL ============ -->
+<section class="screen" id="list" aria-label="Todas as artes">
+  <div class="in">
+    <div class="party" id="lemoji">🎉</div>
+    <h1 id="ltitle">Pronto!</h1>
+    <p id="ltext"></p>
+    <div class="counts" id="counts"></div>
+    <div class="warn" id="warn" hidden></div>
+    <button class="big send" id="send" type="button">📲 &nbsp;ENVIAR MINHAS RESPOSTAS</button>
+    <button class="copy" id="copy" type="button">ou copiar o texto</button>
+    <div class="thumbs" id="thumbs"></div>
+    <p class="small">Toque numa arte para ver de novo ou mudar sua resposta.</p>
+    <button class="back" id="lback" type="button">‹ Voltar para as artes</button>
+  </div>
+</section>
+
+<!-- folha QUERO MUDAR -->
+<div class="sheetbg" id="sheetbg"></div>
+<form class="sheet" id="sheet" novalidate aria-labelledby="sh-t">
+  <div class="grab"></div>
+  <h2 id="sh-t">O que você quer mudar? ✏️</h2>
+  <p class="sub" id="sh-sub"></p>
+  <div id="sh-fw"><p class="q">1. Em qual foto?</p><div class="fotos" id="sh-f"></div></div>
+  <p class="q" id="sh-q2">Toque no que quer mudar:</p>
+  <div class="quick" id="sh-quick"></div>
+  <textarea id="sh-ta" placeholder="Escreva aqui do seu jeito. Ex.: quero outra foto minha, troca a cor do título…"></textarea>
+  <p class="err" id="sh-err" aria-live="polite"></p>
+  <button class="big" type="submit">SALVAR ✔</button>
+  <button class="cancel" type="button" id="sh-x">Cancelar</button>
+</form>
+
+<div class="tip" id="tip" role="dialog" aria-live="polite"><div class="em" id="tip-e"></div><b id="tip-b"></b><p id="tip-p"></p><button type="button" id="tip-ok">Entendi 👍</button><span class="n" id="tip-n"></span></div>
+<div class="flash" id="flash" role="status" aria-live="polite"><div class="em" id="fl-e"></div><b id="fl-b"></b><span id="fl-s"></span></div>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+
+<script>
+{
+/* ================= CONFIGURAÇÃO =================
+   whatsapp: número que recebe as respostas, só dígitos com 55 e DDD. Vazio = a cliente escolhe o contato/grupo no WhatsApp. */
+const CONFIG = { whatsapp: "", cliente: "Dra. Mayara Mello", periodo: "dezembro de 2026", storageKey: "aprovacao-mayara-dez-2026" };
+
+/* ================= ARTES ================= (arquivos em /artes; carrossel = id-1.jpg, id-2.jpg… e fotos: N) */
+const ARTES = [
+  {id:"apresentacao", fotos:4, titulo:"Prazer, Dra. Mayara Mello"},
+  {id:"botox", fotos:5, titulo:"O que você só descobre sobre botox"},
+  {id:"labio", titulo:"Segredos de um lábio harmônico"},
+  {id:"detalhes", titulo:"A beleza está nos detalhes"},
+  {id:"resultados", fotos:3, titulo:"Resultados reais (antes e depois)"},
+  {id:"peeling", fotos:5, titulo:"Qual peeling é ideal para a sua pele?"},
+  {id:"cortisol", fotos:3, titulo:"Cortisol face é real?"},
+  {id:"colageno", fotos:3, titulo:"Colágeno e bioestimulador"},
+  {id:"avaliacao", titulo:"A importância da avaliação"},
+  {id:"skinbooster", titulo:"Skinbooster: pele iluminada"},
+  {id:"frase", titulo:"“Cuidar de você é o que me move”"},
+  {id:"agende", titulo:"Agende sua avaliação"},
+  {id:"canva-rotina", titulo:"Limpeza, hidratação, nutrição e proteção solar"},
+  {id:"canva-envelhecimento", titulo:"É possível retardar o envelhecimento da pele?"},
+  {id:"canva-estrias", titulo:"Estrias brancas e estrias vermelhas"},
+  {id:"canva-filamentos", titulo:"Filamentos sebáceos"},
+  {id:"canva-cuidado", titulo:"A autoestima não precisa de mil procedimentos"},
+  {id:"canva-bioestimulador", fotos:3, titulo:"Bioestimulador não é preenchimento"}
+];
+const RAPIDO = ["📷 Trocar a foto","🔤 Mudar o texto","🎨 Mudar a cor","❌ Não quero postar"];
+
+/* ================= util ================= */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const srcs = a => a.fotos ? Array.from({length:a.fotos}, (_,k) => `artes/${a.id}-${k+1}.jpg`) : [`artes/${a.id}.jpg`];
+const N = ARTES.length;
+let state = {}; try { state = JSON.parse(localStorage.getItem(CONFIG.storageKey)) || {}; } catch(e) {}
+const save = () => { try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(state)); } catch(e) {} };
+const flag = (k, v) => { try { if (v === undefined) return localStorage.getItem(CONFIG.storageKey+"-"+k) === "1"; localStorage.setItem(CONFIG.storageKey+"-"+k, "1"); } catch(e) { return false; } };
+const counts = () => { let ok=0, fix=0; ARTES.forEach(a => { const s = state[a.id]; if (s?.s === "ok") ok++; else if (s?.s === "fix") fix++; }); return {ok, fix, pend:N-ok-fix}; };
+const onde = (a, s) => { if (!a.fotos) return ""; const f = (s.fotos||[]); if (!f.length || f.includes("all")) return "em todas as fotos"; const l = f.map(Number).sort((x,y)=>x-y); return l.length === 1 ? `na foto ${l[0]}` : `nas fotos ${l.slice(0,-1).join(", ")} e ${l.at(-1)}`; };
+function show(id) { $$(".screen").forEach(s => s.classList.toggle("on", s.id === id)); }
+function hearts(n=14) { const box = $("#hearts"); for (let i=0;i<n;i++) { const h = document.createElement("span"); h.textContent = ["💕","💗","✨","💖"][i%4]; h.style.left = Math.random()*100+"vw"; h.style.animationDelay = Math.random()*.6+"s"; h.style.fontSize = 18+Math.random()*20+"px"; box.appendChild(h); setTimeout(() => h.remove(), 3000); } }
+let ft; function flash(e, b, s, ms=1100) { $("#fl-e").textContent = e; $("#fl-b").textContent = b; $("#fl-s").textContent = s || ""; const f = $("#flash"); f.classList.add("on"); clearTimeout(ft); ft = setTimeout(() => f.classList.remove("on"), ms); }
+
+/* pré-carrega as artes */
+ARTES.forEach(a => srcs(a).forEach(s => { const i = new Image(); i.src = s; }));
+
+/* ================= boas-vindas ================= */
+const c0 = counts();
+if (c0.ok + c0.fix) { $("#resume").hidden = false; $("#resume").textContent = `Você já respondeu ${c0.ok + c0.fix} de ${N}. Vamos continuar de onde parou.`; $("#start").innerHTML = "CONTINUAR &nbsp;➜"; }
+$("#start").onclick = () => { const k = ARTES.findIndex(a => !state[a.id]); go(k < 0 ? 0 : k); show("review"); if (!flag("dica")) setTimeout(startCoach, 450); };
+
+/* ================= revisão ================= */
+let cur = 0, slideK = 0;
+const track = $("#track");
+function fit() { const st = $("#stage"); const h = st.clientHeight - 60, w = st.clientWidth; $("#artbox").style.setProperty("--w", Math.max(200, Math.min(w, h*.8, 560))+"px"); }
+addEventListener("resize", fit);
+function go(i) {
+  cur = Math.max(0, Math.min(N-1, i)); slideK = 0;
+  const a = ARTES[cur], im = srcs(a);
+  track.innerHTML = im.map((s,k) => `<img src="${s}" alt="${esc(a.titulo)}${im.length>1?`, foto ${k+1} de ${im.length}`:""}" draggable="false">`).join("");
+  track.scrollLeft = 0;
+  $("#pos").textContent = `Arte ${cur+1} de ${N}`;
+  $("#tname").textContent = a.titulo;
+  $("#prev").disabled = cur === 0;
+  $("#next").textContent = cur === N-1 ? "Finalizar ›" : "Pular ›";
+  paint(); fit(); slides();
+}
+function slides() {
+  const n = ARTES[cur].fotos || 1;
+  $("#pl").hidden = slideK === 0 || n < 2; $("#pr").hidden = slideK >= n-1 || n < 2;
+  $("#pr").classList.toggle("hop", slideK === 0);
+  $("#multi").innerHTML = n > 1 ? `<span>📚 Foto ${slideK+1} de ${n}</span><span class="dots">${Array.from({length:n},(_,k)=>`<i class="${k===slideK?"on":""}"></i>`).join("")}</span>${slideK===0?"<span>· arraste 👉</span>":""}` : "";
+}
+track.addEventListener("scroll", () => requestAnimationFrame(() => { const k = Math.round(track.scrollLeft / track.clientWidth); if (k !== slideK) { slideK = k; slides(); } }), {passive:true});
+const slideTo = k => { const n = ARTES[cur].fotos || 1; k = Math.max(0, Math.min(n-1, k)); track.scrollTo({left: k*track.clientWidth, behavior:"smooth"}); };
+$("#pl").onclick = () => slideTo(slideK-1); $("#pr").onclick = () => slideTo(slideK+1);
+function paint() {
+  const a = ARTES[cur], s = state[a.id], c = counts(), b = $("#badge");
+  $("#barfill").style.width = ((c.ok + c.fix) / N * 100) + "%";
+  b.className = "badge" + (s ? " on " + s.s : "");
+  b.textContent = s?.s === "ok" ? "✅ Você aprovou" : s?.s === "fix" ? "✏️ Você pediu mudança" : "";
+  $("#bok").classList.toggle("sel", s?.s === "ok"); $("#bfix").classList.toggle("sel", s?.s === "fix");
+  $("#note").innerHTML = s?.s === "fix" ? `<b>Seu pedido${a.fotos ? " ("+esc(onde(a,s))+")" : ""}:</b> ${esc(s.nota)}` : "";
+}
+function nextOrEnd() { if (cur < N-1) go(cur+1); else openList(true); }
+$("#bok").onclick = () => {
+  const a = ARTES[cur]; state[a.id] = {s:"ok"}; save(); paint();
+  const c = counts(); flash("👍", "Aprovada!", c.pend ? "Indo para a próxima…" : "Era a última! 🎉", 1000);
+  setTimeout(() => { const k = ARTES.findIndex((x,j) => j > cur && !state[x.id]); if (!c.pend) openList(true); else if (k >= 0) go(k); else nextOrEnd(); }, 1050);
+};
+$("#bfix").onclick = () => openSheet();
+$("#prev").onclick = () => go(cur-1);
+$("#next").onclick = () => nextOrEnd();
+$("#all").onclick = () => openList(false);
+addEventListener("keydown", e => {
+  if (!$("#review").classList.contains("on") || sheetOn || coachOn) return;
+  if (e.key === "ArrowRight") { if ((ARTES[cur].fotos||1) > 1 && slideK < ARTES[cur].fotos-1) slideTo(slideK+1); else nextOrEnd(); }
+  if (e.key === "ArrowLeft") { if (slideK > 0) slideTo(slideK-1); else go(cur-1); }
+});
+
+/* ================= folha QUERO MUDAR ================= */
+let sheetOn = false;
+function openSheet() {
+  const a = ARTES[cur], s = state[a.id], old = s?.s === "fix" ? s : null, im = srcs(a);
+  sheetOn = true;
+  $("#sh-sub").textContent = a.titulo;
+  $("#sh-fw").hidden = !a.fotos;
+  $("#sh-q2").textContent = a.fotos ? "2. O que você quer mudar?" : "Toque no que quer mudar:";
+  const pre = old ? (old.fotos || []) : [String(slideK+1)];
+  $("#sh-f").innerHTML = a.fotos ? `<button type="button" class="all" data-k="all" aria-pressed="${pre.includes("all")}">Em todas</button>` + im.map((src,k) => `<button type="button" data-k="${k+1}" aria-pressed="${pre.includes(String(k+1))}" aria-label="Foto ${k+1}"><img src="${src}" alt=""><span>Foto ${k+1}</span></button>`).join("") : "";
+  const tags = old?.tags || [];
+  $("#sh-quick").innerHTML = RAPIDO.map(t => `<button type="button" aria-pressed="${tags.includes(t)}">${t}</button>`).join("");
+  $("#sh-ta").value = old ? (old.texto || "") : "";
+  $("#sh-err").textContent = "";
+  $("#sheet").classList.add("on"); $("#sheetbg").classList.add("on");
+}
+function closeSheet() { sheetOn = false; $("#sheet").classList.remove("on"); $("#sheetbg").classList.remove("on"); }
+$("#sheetbg").onclick = closeSheet; $("#sh-x").onclick = closeSheet;
+$("#sh-f").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const on = b.getAttribute("aria-pressed") !== "true"; if (b.dataset.k === "all") $$("#sh-f button").forEach(x => x.setAttribute("aria-pressed", x === b ? on : false)); else { b.setAttribute("aria-pressed", on); $("#sh-f .all").setAttribute("aria-pressed", false); } });
+$("#sh-quick").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); $("#sh-err").textContent = ""; } });
+$("#sheet").addEventListener("submit", e => {
+  e.preventDefault();
+  const a = ARTES[cur], tags = $$("#sh-quick button[aria-pressed=true]").map(b => b.textContent), texto = $("#sh-ta").value.trim();
+  if (!tags.length && !texto) { $("#sh-err").textContent = "👆 Toque numa opção acima ou escreva o que quer mudar."; return; }
+  const nota = [tags.map(t => t.replace(/^\S+\s/, "")).join(", "), texto].filter(Boolean).join(" · ");
+  state[a.id] = {s:"fix", tags, texto, nota, fotos: $$("#sh-f button[aria-pressed=true]").map(b => b.dataset.k)};
+  save(); closeSheet(); paint();
+  const c = counts(); flash("✏️", "Anotado!", c.pend ? "Indo para a próxima…" : "Era a última! 🎉", 1100);
+  setTimeout(() => { const k = ARTES.findIndex((x,j) => j > cur && !state[x.id]); if (!c.pend) openList(true); else if (k >= 0) go(k); else nextOrEnd(); }, 1150);
+});
+
+/* ================= dicas (balões) ================= */
+let coachOn = false, cstep = 0, spotEl = null;
+const DICAS = () => {
+  const d = [
+    {el:"#artbox", e:"👀", b:"Esta é a arte", p:"Olhe com calma. Ela vai aparecer assim no seu Instagram."},
+    {el:"#bok", e:"👍", b:"Gostou? Toque aqui!", p:"O botão VERDE aprova a arte para postar."},
+    {el:"#bfix", e:"✏️", b:"Quer mudar algo?", p:"Toque no botão ROSA e conte o que quer diferente."}
+  ];
+  if ((ARTES[cur].fotos||1) > 1) d.splice(1, 0, {el:"#multi", e:"👉", b:"Esta arte tem várias fotos", p:"Arraste a imagem para o lado (ou toque na setinha) para ver todas."});
+  return d;
+};
+function startCoach() { coachOn = true; cstep = 0; $("#coach").classList.add("on"); coach(); }
+function coach() {
+  const d = DICAS(), it = d[cstep];
+  if (spotEl) spotEl.classList.remove("spot");
+  if (!it) { $("#bok").style.opacity = $("#bfix").style.opacity = ""; $("#actions").classList.remove("spot"); $("#coach").classList.remove("on"); $("#tip").classList.remove("on"); coachOn = false; flag("dica", 1); return; }
+  spotEl = $(it.el); spotEl.classList.add("spot");
+  if (it.el === "#bok" || it.el === "#bfix") $("#actions").classList.add("spot"); else $("#actions").classList.remove("spot");
+  $("#bok").style.opacity = it.el === "#bfix" ? ".3" : ""; $("#bfix").style.opacity = it.el === "#bok" ? ".3" : "";
+  $("#tip-e").textContent = it.e; $("#tip-b").textContent = it.b; $("#tip-p").textContent = it.p;
+  $("#tip-n").textContent = `Dica ${cstep+1} de ${d.length}`;
+  $("#tip-ok").textContent = cstep === d.length-1 ? "Começar ✔" : "Entendi 👍";
+  const r = spotEl.getBoundingClientRect(), tip = $("#tip"); tip.classList.add("on");
+  const th = tip.offsetHeight, below = r.bottom + 16 + th < innerHeight;
+  const big = r.height > innerHeight*.45;
+  let top = big ? r.top + r.height*.55 : below ? r.bottom + 16 : r.top - th - 16;
+  tip.style.top = Math.max(10, Math.min(innerHeight - th - 10, top)) + "px";
+  tip.classList.toggle("up", !big && below); tip.classList.toggle("down", !big && !below);
+  const tl = (innerWidth - tip.offsetWidth)/2;
+  tip.style.setProperty("--ax", Math.max(24, Math.min(tip.offsetWidth-24, r.left + r.width/2 - tl)) + "px");
+}
+$("#tip-ok").onclick = () => { cstep++; coach(); };
+$("#help").onclick = startCoach;
+
+/* ================= lista / final ================= */
+function openList(fim) {
+  const c = counts(), done = c.ok + c.fix;
+  $("#lemoji").textContent = !c.pend ? "🎉" : "🗂️";
+  $("#ltitle").textContent = !c.pend ? "Pronto, você viu todas!" : "Todas as artes";
+  $("#ltext").textContent = !c.pend ? "Agora é só tocar no botão verde para mandar suas respostas para a equipe." : `Você já respondeu ${done} de ${N}.`;
+  $("#counts").innerHTML = `<span>👍 ${c.ok} aprovada${c.ok!==1?"s":""}</span><span>✏️ ${c.fix} com mudança</span>${c.pend?`<span>⏳ ${c.pend} sem resposta</span>`:""}`;
+  const w = $("#warn"); w.hidden = !c.pend;
+  if (c.pend) w.innerHTML = `Faltam <b>${c.pend}</b> arte${c.pend>1?"s":""} para você responder.<button type="button" id="gopend">Responder as que faltam ➜</button>`;
+  $("#thumbs").innerHTML = ARTES.map((a,i) => { const s = state[a.id]?.s; return `<button class="th ${s||""}" type="button" data-i="${i}" aria-label="Arte ${i+1}: ${esc(a.titulo)}"><img src="${srcs(a)[0]}" alt="" loading="lazy"><span class="nn">${i+1}</span>${a.fotos?`<span class="st">📚</span>`:""}<span class="tag">${s==="ok"?"👍 Aprovada":s==="fix"?"✏️ Mudar":"⏳ Falta"}</span></button>`; }).join("");
+  show("list"); $("#list").scrollTop = 0;
+  if (fim && !c.pend) hearts(18);
+}
+$("#thumbs").addEventListener("click", e => { const b = e.target.closest(".th"); if (b) { go(+b.dataset.i); show("review"); } });
+$("#list").addEventListener("click", e => { if (e.target.id === "gopend") { const k = ARTES.findIndex(a => !state[a.id]); go(k); show("review"); } });
+$("#lback").onclick = () => { show("review"); fit(); };
+
+function resumo() {
+  const n = a => ARTES.indexOf(a)+1, ok = ARTES.filter(a => state[a.id]?.s === "ok"), fix = ARTES.filter(a => state[a.id]?.s === "fix"), pend = ARTES.filter(a => !state[a.id]);
+  let t = `*Revisão das artes: ${CONFIG.cliente}* (${CONFIG.periodo})\n\n`;
+  if (ok.length) t += `👍 *Aprovadas (${ok.length})*\n` + ok.map(a => `${n(a)}. ${a.titulo}`).join("\n") + "\n\n";
+  if (fix.length) t += `✏️ *Quero mudar (${fix.length})*\n` + fix.map(a => { const s = state[a.id]; return `${n(a)}. ${a.titulo}\n   ${a.fotos ? onde(a,s)[0].toUpperCase()+onde(a,s).slice(1)+": " : ""}${s.nota.replace(/\n+/g," / ")}`; }).join("\n") + "\n\n";
+  if (pend.length) t += `⏳ *Sem resposta (${pend.length})*\n` + pend.map(a => `${n(a)}. ${a.titulo}`).join("\n");
+  return t.trim();
+}
+$("#send").onclick = () => {
+  const c = counts();
+  if (c.pend && !confirm(`Ainda faltam ${c.pend} arte(s) sem resposta.\n\nQuer enviar assim mesmo?`)) return;
+  flash("📲", "Abrindo o WhatsApp…", "Escolha a equipe e toque em enviar", 2200);
+  setTimeout(() => { location.href = `https://wa.me/${CONFIG.whatsapp.replace(/\D/g,"")}?text=${encodeURIComponent(resumo())}`; }, 900);
+};
+$("#copy").onclick = async () => { const t = resumo(); try { await navigator.clipboard.writeText(t); flash("📋", "Texto copiado!", "Agora é só colar no WhatsApp", 1600); } catch(e) { prompt("Copie o texto abaixo:", t); } };
+}
+</script>
+</body>
+</html>
